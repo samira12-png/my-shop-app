@@ -1,0 +1,108 @@
+import React, { useState } from "react";
+
+export default function ShoppingCart() {
+  // états pour le formulaire
+  const [name, setName] = useState("");
+  const [price, setPrice] = useState("");
+  const [qty, setQty] = useState("");
+
+  // état du panier
+  const [cart, setCart] = useState([]);
+
+  // ajouter un produit
+  const addProduct = () => {
+    if (!name || price <= 0 || qty <= 0) {
+      alert("Veuillez remplir correctement tous les champs !");
+      return;
+    }
+
+    const newProduct = {
+      id: Date.now(),
+      name,
+      price: parseFloat(price),
+      qty: parseInt(qty),
+    };
+
+    setCart([...cart, newProduct]);
+
+    // vider les champs après ajout
+    setName("");
+    setPrice("");
+    setQty("");
+  };
+
+  // supprimer un produit
+  const removeProduct = (id) => {
+    setCart(cart.filter((item) => item.id !== id));
+  };
+
+  // calculer le total
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  return (
+    <div style={{ maxWidth: "700px", margin: "20px auto", fontFamily: "Arial" }}>
+      <h1>🛒 Shopping Cart</h1>
+
+      {/* Formulaire */}
+      <div style={{ marginBottom: "20px" }}>
+        <input
+          type="text"
+          placeholder="Nom du produit"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          style={{ marginRight: "10px" }}
+        />
+        <input
+          type="number"
+          placeholder="Prix"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+          style={{ marginRight: "10px" }}
+        />
+        <input
+          type="number"
+          placeholder="Quantité"
+          value={qty}
+          onChange={(e) => setQty(e.target.value)}
+          style={{ marginRight: "10px" }}
+        />
+        <button onClick={addProduct}>Ajouter au panier</button>
+      </div>
+
+      {/* Tableau des produits */}
+      {cart.length > 0 ? (
+        <table border="1" width="100%" cellPadding="8">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Prix unitaire</th>
+              <th>Quantité</th>
+              <th>Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cart.map((item) => (
+              <tr key={item.id}>
+                <td>{item.name}</td>
+                <td>{item.price} €</td>
+                <td>{item.qty}</td>
+                <td>{(item.price * item.qty).toFixed(2)} €</td>
+                <td>
+                  <button onClick={() => removeProduct(item.id)}>
+                    Supprimer
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <p>Aucun produit dans le panier.</p>
+      )}
+
+      {/* Total du panier */}
+      <h2 style={{ marginTop: "20px" }}>Total : {total.toFixed(2)} €</h2>
+    </div>
+  );
+}

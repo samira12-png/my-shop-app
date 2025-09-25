@@ -1,0 +1,80 @@
+/* Conteneur principal */
+.container{
+  background-color: #efc7d7;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 0 20px rgba(0, 255, 127, 0.2);
+}
+
+/* Titre */
+.container h2 {
+  color: #8516da;
+  font-weight: bold;
+  text-shadow: 0px 0px 10px rgba(160, 0, 115, 0.6);
+}
+
+
+
+.table th {
+  background-color: #9f7c7c !important;
+  color: #f9d8d9 !important;
+}
+
+.table-dark tbody tr:hover {
+  background-color: #897676 !important;
+}
+
+/* Total */
+.total {
+  color: #630404;
+  font-weight: bold;
+}
+
+/* Form inputs */
+.form-control {
+  background-color: #c4a9bd;
+  border: 3px solid #2e017b;
+  color: #fff;
+}
+
+.form-control:focus {
+  background-color: #ca92f7;
+  border-color: #f69dce;
+  box-shadow: 0 0 5px #ece8b3;
+}
+
+/* Boutons */
+.btn-success {
+  background-color: #00cc66;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #00ff7f;
+  color: #000;
+  font-weight: bold;
+}
+
+.btn-danger {
+  background-color: #ff4d4d;
+  border: none;
+}
+
+.btn-danger:hover {
+  background-color: #ff6666;
+}
+
+
+/* existing styles... (garder tout ce que tu as déjà) */
+
+/* style pour btn-warning (update) */
+.btn-warning {
+  background-color: #ffb74d;
+  border: none;
+  color: #1a1a1a;
+}
+
+.btn-warning:hover {
+  background-color: #ffc56b;
+  color: #000;
+}
